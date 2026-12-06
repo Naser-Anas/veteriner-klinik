@@ -1,8 +1,60 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model AnaSayfaViewModel
+@{
+    ViewData["Title"] = "Ana Sayfa";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+@if (Model.Klinik != null)
+{
+    <div class="card mb-4">
+        <div class="card-body">
+            <h2 class="card-title">@Model.Klinik.Ad</h2>
+            <p class="mb-1"><strong>Adres:</strong> @Model.Klinik.Adres</p>
+            <p class="mb-1"><strong>Telefon:</strong> @Model.Klinik.Telefon</p>
+            <p class="mb-0">
+                <strong>Çalışma Saatleri:</strong>
+                @Model.Klinik.AcilisSaati.ToString("HH:mm") - @Model.Klinik.KapanisSaati.ToString("HH:mm")
+            </p>
+        </div>
+    </div>
+}
+
+<div class="row">
+    <div class="col-md-7">
+        <h4>Hizmetlerimiz</h4>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Hizmet</th>
+                    <th>Süre</th>
+                    <th>Ücret</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var hizmet in Model.Hizmetler)
+                {
+                    <tr>
+                        <td>
+                            @hizmet.Ad
+                            <div class="small text-muted">@hizmet.Aciklama</div>
+                        </td>
+                        <td>@hizmet.SureDakika dk</td>
+                        <td>@hizmet.Ucret.ToString("N2") TL</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="col-md-5">
+        <h4>Veteriner Hekimlerimiz</h4>
+        <ul class="list-group">
+            @foreach (var veteriner in Model.Veterinerler)
+            {
+                <li class="list-group-item">
+                    <strong>Vet. Hek. @veteriner.AdSoyad</strong>
+                    <div class="small text-muted">@veteriner.UzmanlikAlani</div>
+                </li>
+            }
+        </ul>
+    </div>
 </div>
