@@ -24,9 +24,11 @@ namespace VeterinerKlinik.Models
         public string Irk { get; set; } = string.Empty;
 
         // DateOnly: sadece tarih (saat yok)
+        [Required(ErrorMessage = "{0} zorunludur.")]
         [Display(Name = "Doğum Tarihi")]
         public DateOnly DogumTarihi { get; set; }
 
+        [Required(ErrorMessage = "{0} zorunludur.")]
         [Range(0.1, 200, ErrorMessage = "{0} {1} ile {2} kg arasında olmalıdır.")]
         [Display(Name = "Kilo (kg)")]
         public double Kilo { get; set; }

@@ -1,12 +1,26 @@
+using System.Globalization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using VeterinerKlinik.Data;
 using VeterinerKlinik.Models;
 
+// Sayilarda ondalik ayirici olarak nokta (.) kullanilsin.
+// Bilgisayar Turkce oldugunda "12.5" kilo "125" olarak okunabiliyordu; tarayicidaki
+// number input ve jQuery validation da nokta kullandigi icin sabit (invariant) kultur sectik.
+CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
+CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.InvariantCulture;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews(options =>
+{
+    // Model binding'in hazir (Ingilizce) hata mesajlarini Turkce yapiyoruz.
+    // Ornek: Kilo alanina "abc" yazilirsa bu mesajlar gosterilir.
+    options.ModelBindingMessageProvider.SetValueMustBeANumberAccessor(alan => $"{alan} alanına sayı girilmelidir.");
+    options.ModelBindingMessageProvider.SetAttemptedValueIsInvalidAccessor((deger, alan) => $"'{deger}' değeri {alan} için geçerli değil.");
+    options.ModelBindingMessageProvider.SetValueMustNotBeNullAccessor(alan => $"{alan} zorunludur.");
+});
 
 // Veritabani baglantisi: SQLite kullaniyoruz, baglanti dizesi appsettings.json'dan okunur.
 // SQLite dosya tabanli oldugu icin baglanti dizesinde parola yoktur.
@@ -69,6 +83,12 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();
+
+// Admin paneli bir "Area" icinde: /Admin/Hizmet/Index gibi adresler bu kurala uyar.
+// Area rotasi, varsayilan rotadan once tanimlanmalidir.
+app.MapControllerRoute(
+    name: "areas",
+    pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}");
 
 app.MapControllerRoute(
     name: "default",

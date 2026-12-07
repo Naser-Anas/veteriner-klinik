@@ -1,0 +1,37 @@
+@model List<Hizmet>
+@{
+    ViewData["Title"] = "Hizmetler";
+}
+
+<h2>Hizmetler</h2>
+
+<p>
+    <a asp-action="Ekle" class="btn btn-success">Yeni Hizmet Ekle</a>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Admin Paneli</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Hizmet Adı</th>
+            <th>Süre (dk)</th>
+            <th>Ücret (TL)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var hizmet in Model)
+        {
+            <tr>
+                <td>@hizmet.Ad</td>
+                <td>@hizmet.SureDakika</td>
+                <td>@hizmet.Ucret.ToString("0.00")</td>
+                <td class="text-end">
+                    <a asp-action="Detay" asp-route-id="@hizmet.Id" class="btn btn-sm btn-info">Detay</a>
+                    <a asp-action="Duzenle" asp-route-id="@hizmet.Id" class="btn btn-sm btn-warning">Düzenle</a>
+                    <a asp-action="Sil" asp-route-id="@hizmet.Id" class="btn btn-sm btn-danger">Sil</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

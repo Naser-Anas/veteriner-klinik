@@ -15,6 +15,7 @@ namespace VeterinerKlinik.Models
         [Display(Name = "Aşı Adı")]
         public string AsiAdi { get; set; } = string.Empty;
 
+        [Required(ErrorMessage = "{0} zorunludur.")]
         [Display(Name = "Yapıldığı Tarih")]
         public DateOnly YapildigiTarih { get; set; }
 

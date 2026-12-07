@@ -1,0 +1,20 @@
+@model Klinik
+@{
+    ViewData["Title"] = "Klinik Bilgileri";
+}
+
+<h2>Klinik Bilgileri</h2>
+
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Ad)</dt>
+    <dd class="col-sm-9">@Model.Ad</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Adres)</dt>
+    <dd class="col-sm-9">@Model.Adres</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Telefon)</dt>
+    <dd class="col-sm-9">@Model.Telefon</dd>
+    <dt class="col-sm-3">Çalışma Saatleri</dt>
+    <dd class="col-sm-9">@Model.AcilisSaati.ToString("HH:mm") - @Model.KapanisSaati.ToString("HH:mm")</dd>
+</dl>
+
+<a asp-action="Duzenle" asp-route-id="@Model.Id" class="btn btn-warning">Düzenle</a>
+<a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Admin Paneli</a>

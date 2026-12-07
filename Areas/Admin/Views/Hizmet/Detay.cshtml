@@ -1,0 +1,25 @@
+@model Hizmet
+@{
+    ViewData["Title"] = "Hizmet Detayı";
+}
+
+<h2>@Model.Ad</h2>
+
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.SureDakika)</dt>
+    <dd class="col-sm-9">@Model.SureDakika</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Ucret)</dt>
+    <dd class="col-sm-9">@Model.Ucret.ToString("0.00")</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Aciklama)</dt>
+    <dd class="col-sm-9">@Model.Aciklama</dd>
+    <dt class="col-sm-3">Bu hizmeti veren veterinerler</dt>
+    <dd class="col-sm-9">
+        @foreach (var vh in Model.VeterinerHizmetler)
+        {
+            <span class="badge bg-secondary">@vh.Veteriner?.AdSoyad</span>
+        }
+    </dd>
+</dl>
+
+<a asp-action="Duzenle" asp-route-id="@Model.Id" class="btn btn-warning">Düzenle</a>
+<a asp-action="Index" class="btn btn-secondary">Listeye Dön</a>
