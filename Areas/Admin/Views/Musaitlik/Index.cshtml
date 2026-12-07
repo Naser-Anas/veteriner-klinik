@@ -1,0 +1,49 @@
+@model List<Musaitlik>
+@{
+    ViewData["Title"] = "Müsaitlik Saatleri";
+}
+
+<h2>Müsaitlik Saatleri</h2>
+
+@* Veterinere gore filtreleme (GET formu, adres cubuguna ?veterinerId=.. ekler) *@
+<form method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <select name="veterinerId" class="form-select" asp-items="ViewBag.Veterinerler">
+            <option value="">Tüm veterinerler</option>
+        </select>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-outline-primary">Filtrele</button>
+    </div>
+    <div class="col-auto">
+        <a asp-action="Ekle" asp-route-veterinerId="@ViewBag.SeciliVeterinerId" class="btn btn-success">Yeni Müsaitlik Ekle</a>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Admin Paneli</a>
+    </div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Veteriner</th>
+            <th>Gün</th>
+            <th>Başlangıç</th>
+            <th>Bitiş</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var m in Model)
+        {
+            <tr>
+                <td>@m.Veteriner?.AdSoyad</td>
+                <td>@GunYardimcisi.TurkceAd(m.Gun)</td>
+                <td>@m.BaslangicSaati.ToString("HH:mm")</td>
+                <td>@m.BitisSaati.ToString("HH:mm")</td>
+                <td class="text-end">
+                    <a asp-action="Duzenle" asp-route-id="@m.Id" class="btn btn-sm btn-warning">Düzenle</a>
+                    <a asp-action="Sil" asp-route-id="@m.Id" class="btn btn-sm btn-danger">Sil</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

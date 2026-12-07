@@ -1,0 +1,38 @@
+@model Veteriner
+@{
+    ViewData["Title"] = "Veteriner Detayı";
+}
+
+<h2>Vet. Hek. @Model.AdSoyad</h2>
+
+<dl class="row">
+    <dt class="col-sm-3">Uzmanlık Alanı</dt>
+    <dd class="col-sm-9">@Model.UzmanlikAlani</dd>
+    <dt class="col-sm-3">Giriş E-postası</dt>
+    <dd class="col-sm-9">@Model.Kullanici?.Email</dd>
+    <dt class="col-sm-3">Verdiği Hizmetler</dt>
+    <dd class="col-sm-9">
+        @foreach (var vh in Model.VeterinerHizmetler)
+        {
+            <span class="badge bg-secondary">@vh.Hizmet?.Ad</span>
+        }
+    </dd>
+</dl>
+
+<h4>Müsaitlik Saatleri</h4>
+<table class="table table-sm">
+    <thead><tr><th>Gün</th><th>Saat</th></tr></thead>
+    <tbody>
+        @foreach (var m in Model.Musaitlikler.OrderBy(m => m.Gun == DayOfWeek.Sunday ? 7 : (int)m.Gun))
+        {
+            <tr>
+                <td>@GunYardimcisi.TurkceAd(m.Gun)</td>
+                <td>@m.BaslangicSaati.ToString("HH:mm") - @m.BitisSaati.ToString("HH:mm")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-controller="Musaitlik" asp-action="Ekle" asp-route-veterinerId="@Model.Id" class="btn btn-success">Müsaitlik Ekle</a>
+<a asp-action="Duzenle" asp-route-id="@Model.Id" class="btn btn-warning">Düzenle</a>
+<a asp-action="Index" class="btn btn-secondary">Listeye Dön</a>

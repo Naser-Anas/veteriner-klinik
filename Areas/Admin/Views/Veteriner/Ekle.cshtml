@@ -1,0 +1,34 @@
+@model VeterinerFormViewModel
+@{
+    ViewData["Title"] = "Veteriner Ekle";
+}
+
+<h2>Yeni Veteriner</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Ekle" method="post">
+            <partial name="_VeterinerForm" model="Model" />
+
+            <h5 class="mt-4">Giriş Hesabı</h5>
+            <p class="text-muted small">Veteriner bu e-posta ve şifre ile giriş yapıp kendi randevularını yönetir.</p>
+            <div class="mb-3">
+                <label asp-for="Eposta" class="form-label"></label>
+                <input asp-for="Eposta" class="form-control" />
+                <span asp-validation-for="Eposta" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Sifre" class="form-label"></label>
+                <input asp-for="Sifre" class="form-control" />
+                <span asp-validation-for="Sifre" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+            <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

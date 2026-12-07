@@ -1,0 +1,45 @@
+@model List<Veteriner>
+@{
+    ViewData["Title"] = "Veterinerler";
+}
+
+<h2>Veterinerler</h2>
+
+<p>
+    <a asp-action="Ekle" class="btn btn-success">Yeni Veteriner Ekle</a>
+    <a asp-controller="Musaitlik" asp-action="Index" class="btn btn-outline-primary">Müsaitlik Saatleri</a>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Admin Paneli</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Ad Soyad</th>
+            <th>Uzmanlık Alanı</th>
+            <th>Verdiği Hizmetler</th>
+            <th>Giriş E-postası</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var veteriner in Model)
+        {
+            <tr>
+                <td>@veteriner.AdSoyad</td>
+                <td>@veteriner.UzmanlikAlani</td>
+                <td>
+                    @foreach (var vh in veteriner.VeterinerHizmetler)
+                    {
+                        <span class="badge bg-secondary">@vh.Hizmet?.Ad</span>
+                    }
+                </td>
+                <td>@veteriner.Kullanici?.Email</td>
+                <td class="text-end">
+                    <a asp-action="Detay" asp-route-id="@veteriner.Id" class="btn btn-sm btn-info">Detay</a>
+                    <a asp-action="Duzenle" asp-route-id="@veteriner.Id" class="btn btn-sm btn-warning">Düzenle</a>
+                    <a asp-action="Sil" asp-route-id="@veteriner.Id" class="btn btn-sm btn-danger">Sil</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
