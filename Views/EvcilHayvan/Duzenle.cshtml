@@ -1,0 +1,26 @@
+@model EvcilHayvan
+@{
+    ViewData["Title"] = "Hayvan Düzenle";
+}
+
+<h2>@Model.Ad - Düzenle</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Duzenle" method="post" enctype="multipart/form-data">
+            <input type="hidden" asp-for="Id" />
+            @if (Model.FotografYolu != null)
+            {
+                <p><img src="@Model.FotografYolu" alt="@Model.Ad" class="hayvan-foto" /></p>
+                <p class="text-muted small">Yeni fotoğraf seçerseniz mevcut fotoğrafın yerine geçer.</p>
+            }
+            <partial name="_EvcilHayvanForm" model="Model" />
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+            <a asp-action="Detay" asp-route-id="@Model.Id" class="btn btn-secondary">Vazgeç</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

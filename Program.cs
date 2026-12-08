@@ -76,6 +76,11 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+// Calisma sirasinda yuklenen dosyalarin (wwwroot/uploads altindaki hayvan fotograflari)
+// sunulabilmesi icin. MapStaticAssets sadece derleme aninda var olan dosyalari bilir.
+app.UseStaticFiles();
+
 app.UseRouting();
 
 // Once kimlik dogrulama (kim?), sonra yetkilendirme (izni var mi?). Sira onemlidir.

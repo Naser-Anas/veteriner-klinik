@@ -1,0 +1,31 @@
+@model EvcilHayvan
+@{
+    ViewData["Title"] = Model.Ad;
+}
+
+<h2>@Model.Ad</h2>
+
+<div class="row">
+    <div class="col-md-8">
+        <dl class="row">
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Tur)</dt>
+            <dd class="col-sm-8">@Model.Tur</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Irk)</dt>
+            <dd class="col-sm-8">@Model.Irk</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.DogumTarihi)</dt>
+            <dd class="col-sm-8">@Model.DogumTarihi.ToString("dd.MM.yyyy")</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Kilo)</dt>
+            <dd class="col-sm-8">@Model.Kilo</dd>
+        </dl>
+    </div>
+    <div class="col-md-4">
+        @if (Model.FotografYolu != null)
+        {
+            <img src="@Model.FotografYolu" alt="@Model.Ad" class="hayvan-foto" />
+        }
+    </div>
+</div>
+
+<a asp-action="Duzenle" asp-route-id="@Model.Id" class="btn btn-warning">Düzenle</a>
+<a asp-action="Sil" asp-route-id="@Model.Id" class="btn btn-danger">Sil</a>
+<a asp-action="Index" class="btn btn-secondary">Hayvanlarım</a>
