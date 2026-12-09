@@ -1,0 +1,52 @@
+@model AsiTakvimi
+@* Hayvanin asi takvimi: hem uyenin hayvan detayinda hem veterinerin asi sayfasinda kullanilir *@
+
+<h4 class="mt-4">Yaklaşan Aşılar</h4>
+@if (Model.YaklasanAsilar.Count == 0)
+{
+    <p class="text-muted">Yaklaşan aşı yok.</p>
+}
+else
+{
+    <table class="table table-sm">
+        <thead><tr><th>Aşı</th><th>Sonraki Doz Tarihi</th></tr></thead>
+        <tbody>
+            @foreach (var asi in Model.YaklasanAsilar)
+            {
+                <tr>
+                    <td>@asi.AsiAdi</td>
+                    <td><span class="badge bg-info text-dark">@asi.SonrakiDozTarihi?.ToString("dd.MM.yyyy")</span></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<h4 class="mt-4">Aşı Geçmişi</h4>
+<p><a asp-controller="AsiKaydi" asp-action="Ekle" asp-route-hayvanId="@Model.Hayvan.Id" class="btn btn-sm btn-success">Aşı Kaydı Ekle</a></p>
+@if (Model.GecmisAsilar.Count == 0)
+{
+    <p class="text-muted">Henüz aşı kaydı yok.</p>
+}
+else
+{
+    <table class="table table-striped table-sm">
+        <thead>
+            <tr><th>Aşı</th><th>Yapıldığı Tarih</th><th>Sonraki Doz</th><th></th></tr>
+        </thead>
+        <tbody>
+            @foreach (var asi in Model.GecmisAsilar)
+            {
+                <tr>
+                    <td>@asi.AsiAdi</td>
+                    <td>@asi.YapildigiTarih.ToString("dd.MM.yyyy")</td>
+                    <td>@(asi.SonrakiDozTarihi?.ToString("dd.MM.yyyy") ?? "-")</td>
+                    <td class="text-end">
+                        <a asp-controller="AsiKaydi" asp-action="Duzenle" asp-route-id="@asi.Id" class="btn btn-sm btn-warning">Düzenle</a>
+                        <a asp-controller="AsiKaydi" asp-action="Sil" asp-route-id="@asi.Id" class="btn btn-sm btn-danger">Sil</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

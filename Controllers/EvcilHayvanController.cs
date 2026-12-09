@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using VeterinerKlinik.Data;
 using VeterinerKlinik.Models;
+using VeterinerKlinik.Services;
 
 namespace VeterinerKlinik.Controllers
 {
@@ -15,15 +16,17 @@ namespace VeterinerKlinik.Controllers
     {
         private readonly AppDbContext _db;
         private readonly IWebHostEnvironment _ortam;
+        private readonly AsiServisi _asiServisi;
 
         // Fotograf icin izin verilen dosya uzantilari ve en buyuk boyut (2 MB)
         private static readonly string[] IzinliUzantilar = { ".jpg", ".jpeg", ".png" };
         private const long EnBuyukDosyaBoyutu = 2 * 1024 * 1024;
 
-        public EvcilHayvanController(AppDbContext db, IWebHostEnvironment ortam)
+        public EvcilHayvanController(AppDbContext db, IWebHostEnvironment ortam, AsiServisi asiServisi)
         {
             _db = db;
             _ortam = ortam;
+            _asiServisi = asiServisi;
         }
 
         // Giris yapan kullanicinin Id'si (Identity cookie'sindeki NameIdentifier bilgisi)
@@ -59,6 +62,9 @@ namespace VeterinerKlinik.Controllers
             {
                 return NotFound();
             }
+
+            // Asi gecmisi ve yaklasan asilar AsiServisi'nden gelir (is kurali tek yerde).
+            ViewBag.AsiTakvimi = await _asiServisi.AsiTakviminiGetirAsync(id);
             return View(hayvan);
         }
 

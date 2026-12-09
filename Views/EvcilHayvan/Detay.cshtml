@@ -29,3 +29,6 @@
 <a asp-action="Duzenle" asp-route-id="@Model.Id" class="btn btn-warning">Düzenle</a>
 <a asp-action="Sil" asp-route-id="@Model.Id" class="btn btn-danger">Sil</a>
 <a asp-action="Index" class="btn btn-secondary">Hayvanlarım</a>
+
+@* Asi kayitlari (gecmis + yaklasan) ortak partial ile gosterilir *@
+<partial name="_AsiTablolari" model="(AsiTakvimi)ViewBag.AsiTakvimi" />

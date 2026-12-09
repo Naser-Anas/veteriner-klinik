@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using VeterinerKlinik.Data;
 using VeterinerKlinik.Models;
+using VeterinerKlinik.Services;
 
 // Sayilarda ondalik ayirici olarak nokta (.) kullanilsin.
 // Bilgisayar Turkce oldugunda "12.5" kilo "125" olarak okunabiliyordu; tarayicidaki
@@ -57,6 +58,10 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.LoginPath = "/Hesap/Giris";
     options.AccessDeniedPath = "/Hesap/ErisimEngellendi";
 });
+
+// Is kurallarini iceren servislerimiz. Scoped: her HTTP istegi icin bir tane olusturulur
+// (AppDbContext de scoped oldugu icin ayni omurde olmalari gerekir).
+builder.Services.AddScoped<AsiServisi>();
 
 var app = builder.Build();
 

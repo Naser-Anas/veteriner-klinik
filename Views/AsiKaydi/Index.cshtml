@@ -1,0 +1,9 @@
+@model AsiTakvimi
+@{
+    ViewData["Title"] = Model.Hayvan.Ad + " - Aşı Takvimi";
+}
+
+<h2>@Model.Hayvan.Ad - Aşı Takvimi</h2>
+<p class="text-muted">@Model.Hayvan.Tur, @Model.Hayvan.Irk</p>
+
+<partial name="_AsiTablolari" model="Model" />

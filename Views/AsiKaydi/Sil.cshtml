@@ -1,0 +1,17 @@
+@model AsiKaydi
+@{
+    ViewData["Title"] = "Aşı Kaydı Sil";
+}
+
+<h2>Aşı Kaydı Sil</h2>
+
+<div class="alert alert-warning">
+    <strong>@ViewBag.HayvanAdi</strong> için <strong>@Model.AsiAdi</strong>
+    (@Model.YapildigiTarih.ToString("dd.MM.yyyy")) kaydını silmek istediğinize emin misiniz?
+</div>
+
+<form asp-action="Sil" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Evet, Sil</button>
+    <a href="javascript:history.back()" class="btn btn-secondary">Vazgeç</a>
+</form>
