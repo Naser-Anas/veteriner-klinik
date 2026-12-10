@@ -1,0 +1,32 @@
+@model Randevu
+@{
+    ViewData["Title"] = "Randevu Detayı";
+}
+
+<h2>Randevu Detayı</h2>
+
+<dl class="row">
+    <dt class="col-sm-3">Durum</dt>
+    <dd class="col-sm-9"><partial name="_DurumBadge" model="Model.Durum" /></dd>
+    <dt class="col-sm-3">Evcil Hayvan</dt>
+    <dd class="col-sm-9">@Model.EvcilHayvan?.Ad</dd>
+    <dt class="col-sm-3">Hizmet</dt>
+    <dd class="col-sm-9">@Model.Hizmet?.Ad (@Model.Hizmet?.SureDakika dk)</dd>
+    <dt class="col-sm-3">Veteriner</dt>
+    <dd class="col-sm-9">@Model.Veteriner?.AdSoyad</dd>
+    <dt class="col-sm-3">Tarih / Saat</dt>
+    <dd class="col-sm-9">@Model.BaslangicZamani.ToString("dd.MM.yyyy HH:mm") - @Model.BitisZamani.ToString("HH:mm")</dd>
+    <dt class="col-sm-3">Ücret</dt>
+    <dd class="col-sm-9">@Model.Ucret.ToString("0.00") TL</dd>
+    <dt class="col-sm-3">Oluşturma Tarihi</dt>
+    <dd class="col-sm-9">@Model.OlusturmaTarihi.ToString("dd.MM.yyyy HH:mm")</dd>
+    <dt class="col-sm-3">Muayene Notu</dt>
+    <dd class="col-sm-9">@(Model.MuayeneNotu ?? "-")</dd>
+</dl>
+
+@if ((Model.Durum == RandevuDurumu.Bekliyor || Model.Durum == RandevuDurumu.Onaylandi) && Model.BaslangicZamani > DateTime.Now)
+{
+    <a asp-action="Duzenle" asp-route-id="@Model.Id" class="btn btn-warning">Tarih/Saat Değiştir</a>
+    <a asp-action="Sil" asp-route-id="@Model.Id" class="btn btn-danger">İptal Et</a>
+}
+<a asp-action="Index" class="btn btn-secondary">Randevularım</a>

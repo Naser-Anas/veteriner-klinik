@@ -1,0 +1,18 @@
+@model Randevu
+@{
+    ViewData["Title"] = "Randevu İptal";
+}
+
+<h2>Randevu İptal</h2>
+
+<div class="alert alert-warning">
+    <strong>@Model.EvcilHayvan?.Ad</strong> için
+    @Model.BaslangicZamani.ToString("dd.MM.yyyy HH:mm") tarihli
+    <strong>@Model.Hizmet?.Ad</strong> randevusunu iptal etmek istediğinize emin misiniz?
+</div>
+
+<form asp-action="Sil" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Evet, İptal Et</button>
+    <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+</form>

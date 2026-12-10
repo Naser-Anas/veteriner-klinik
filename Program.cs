@@ -62,6 +62,7 @@ builder.Services.ConfigureApplicationCookie(options =>
 // Is kurallarini iceren servislerimiz. Scoped: her HTTP istegi icin bir tane olusturulur
 // (AppDbContext de scoped oldugu icin ayni omurde olmalari gerekir).
 builder.Services.AddScoped<AsiServisi>();
+builder.Services.AddScoped<RandevuServisi>();
 
 var app = builder.Build();
 

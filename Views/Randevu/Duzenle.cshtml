@@ -1,0 +1,40 @@
+@model RandevuDuzenleViewModel
+@{
+    ViewData["Title"] = "Randevu Düzenle";
+}
+
+<h2>Randevu Tarih/Saat Değiştir</h2>
+
+<p>
+    <strong>@Model.Randevu?.EvcilHayvan?.Ad</strong> -
+    @Model.Randevu?.Hizmet?.Ad (@Model.Randevu?.Hizmet?.SureDakika dk) -
+    @Model.Randevu?.Veteriner?.AdSoyad
+</p>
+<p class="text-muted small">Değiştirilen randevu tekrar onay bekler.</p>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Duzenle" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+
+            <div class="mb-3">
+                <label asp-for="Tarih" class="form-label"></label>
+                <input asp-for="Tarih" type="date" class="form-control" />
+                <span asp-validation-for="Tarih" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Saat" class="form-label"></label>
+                <input asp-for="Saat" type="time" step="900" class="form-control" />
+                <span asp-validation-for="Saat" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+            <a asp-action="Detay" asp-route-id="@Model.Id" class="btn btn-secondary">Vazgeç</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

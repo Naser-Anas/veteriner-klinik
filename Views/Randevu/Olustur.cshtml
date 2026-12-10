@@ -1,0 +1,122 @@
+@model RandevuAlViewModel
+@{
+    ViewData["Title"] = "Randevu Al";
+}
+
+<h2>Randevu Al</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        @if (((SelectList)ViewBag.Hayvanlar).Count() == 0)
+        {
+            <div class="alert alert-info">
+                Randevu almak için önce bir hayvan eklemelisiniz.
+                <a asp-controller="EvcilHayvan" asp-action="Ekle">Hayvan ekle</a>
+            </div>
+        }
+
+        <form asp-action="Olustur" method="post">
+            @* Sunucudan gelen randevu hatalari (cakisma vb.) burada gosterilir *@
+            <div asp-validation-summary="ModelOnly" class="text-danger fw-bold"></div>
+
+            <div class="mb-3">
+                <label asp-for="EvcilHayvanId" class="form-label">1. Evcil Hayvan</label>
+                <select asp-for="EvcilHayvanId" class="form-select" asp-items="ViewBag.Hayvanlar">
+                    <option value="">-- Hayvan seçiniz --</option>
+                </select>
+                <span asp-validation-for="EvcilHayvanId" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="HizmetId" class="form-label">2. Hizmet</label>
+                <select asp-for="HizmetId" class="form-select" asp-items="ViewBag.Hizmetler">
+                    <option value="">-- Hizmet seçiniz --</option>
+                </select>
+                <span asp-validation-for="HizmetId" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Tarih" class="form-label">3. Tarih</label>
+                <input asp-for="Tarih" type="date" class="form-control" min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                <span asp-validation-for="Tarih" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="SecilenSaat" class="form-label">4. Uygun Veteriner ve Saat</label>
+                <select asp-for="SecilenSaat" class="form-select">
+                    <option value="">-- Önce hizmet ve tarih seçiniz --</option>
+                </select>
+                <span asp-validation-for="SecilenSaat" class="text-danger"></span>
+                <div id="saatBilgi" class="form-text"></div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Randevu Al</button>
+            <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        // Hizmet veya tarih degisince REST API'den uygun veteriner ve saatleri alip listeyi dolduruyoruz.
+        // Not: Bu liste sadece kolaylik icindir; asil kontrol sunucuda RandevuServisi ile yapilir.
+        function uygunSaatleriGetir() {
+            var hizmetId = $('#HizmetId').val();
+            var tarih = $('#Tarih').val();          // tarayici "yyyy-MM-dd" bicimi verir
+            var liste = $('#SecilenSaat');
+            var oncekiSecim = liste.val();
+
+            liste.empty();
+
+            if (!hizmetId || !tarih) {
+                liste.append($('<option>').val('').text('-- Önce hizmet ve tarih seçiniz --'));
+                return;
+            }
+
+            liste.append($('<option>').val('').text('Yükleniyor...'));
+
+            // jQuery $.get ile REST API'ye GET istegi: /api/veterinerler/uygun?hizmetId=1&tarih=2026-12-01
+            $.get('/api/veterinerler/uygun', { hizmetId: hizmetId, tarih: tarih })
+                .done(function (veterinerler) {
+                    liste.empty();
+
+                    if (veterinerler.length === 0) {
+                        liste.append($('<option>').val('').text('Bu tarihte uygun saat yok'));
+                        $('#saatBilgi').text('Başka bir tarih deneyiniz.');
+                        return;
+                    }
+
+                    liste.append($('<option>').val('').text('-- Veteriner ve saat seçiniz --'));
+                    $('#saatBilgi').text('');
+
+                    // Her veteriner icin bir grup, icinde bos saatler
+                    $.each(veterinerler, function (i, vet) {
+                        var grup = $('<optgroup>').attr('label', vet.adSoyad + ' (' + vet.uzmanlikAlani + ')');
+                        $.each(vet.saatler, function (j, saat) {
+                            // Deger bicimi: "veterinerId|saat"  -> sunucu bunu parcalara ayirir
+                            grup.append($('<option>').val(vet.veterinerId + '|' + saat).text(vet.adSoyad + ' - ' + saat));
+                        });
+                        liste.append(grup);
+                    });
+
+                    // Form hatayla geri dondugunde onceki secimi koru
+                    if (oncekiSecim) {
+                        liste.val(oncekiSecim);
+                    }
+                })
+                .fail(function () {
+                    liste.empty();
+                    liste.append($('<option>').val('').text('Saatler alınamadı'));
+                });
+        }
+
+        $('#HizmetId, #Tarih').on('change', uygunSaatleriGetir);
+
+        // Sayfa hatayla geri yuklendiyse (hizmet ve tarih secili) listeyi tekrar doldur
+        var secilenDeger = '@Model.SecilenSaat';
+        if (secilenDeger) {
+            $('#SecilenSaat').append($('<option>').val(secilenDeger).text(secilenDeger));
+            $('#SecilenSaat').val(secilenDeger);
+        }
+        uygunSaatleriGetir();
+    </script>
+}
