@@ -57,6 +57,33 @@ builder.Services.ConfigureApplicationCookie(options =>
 {
     options.LoginPath = "/Hesap/Giris";
     options.AccessDeniedPath = "/Hesap/ErisimEngellendi";
+
+    // REST API isteklerinde giris sayfasina yonlendirme (302) yerine
+    // dogru HTTP durum kodunu donduruyoruz: giris yok -> 401, yetki yok -> 403.
+    options.Events.OnRedirectToLogin = context =>
+    {
+        if (context.Request.Path.StartsWithSegments("/api"))
+        {
+            context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+        }
+        else
+        {
+            context.Response.Redirect(context.RedirectUri);
+        }
+        return Task.CompletedTask;
+    };
+    options.Events.OnRedirectToAccessDenied = context =>
+    {
+        if (context.Request.Path.StartsWithSegments("/api"))
+        {
+            context.Response.StatusCode = StatusCodes.Status403Forbidden;
+        }
+        else
+        {
+            context.Response.Redirect(context.RedirectUri);
+        }
+        return Task.CompletedTask;
+    };
 });
 
 // Is kurallarini iceren servislerimiz. Scoped: her HTTP istegi icin bir tane olusturulur

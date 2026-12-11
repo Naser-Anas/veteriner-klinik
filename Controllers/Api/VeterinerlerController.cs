@@ -6,7 +6,7 @@ using VeterinerKlinik.Services;
 
 namespace VeterinerKlinik.Controllers.Api
 {
-    // REST API: /api/veterinerler
+    // REST API: /api/veterinerler   (herkese acik bilgiler, giris gerekmez)
     // [ApiController]: model dogrulamasi otomatik yapilir, hatali istekte 400 doner.
     [ApiController]
     [Route("api/[controller]")]
@@ -19,6 +19,56 @@ namespace VeterinerKlinik.Controllers.Api
         {
             _db = db;
             _randevuServisi = randevuServisi;
+        }
+
+        // GET /api/veterinerler               -> tum veterinerler
+        // GET /api/veterinerler?uzmanlik=Cerrahi -> uzmanlik alaninda "Cerrahi" gecenler
+        [HttpGet]
+        public async Task<ActionResult<List<VeterinerDto>>> Listele(string? uzmanlik)
+        {
+            var sorgu = _db.Veterinerler.AsQueryable();
+
+            // LINQ ile filtreleme: parametre verildiyse Where eklenir (SQL'de WHERE olur)
+            if (!string.IsNullOrWhiteSpace(uzmanlik))
+            {
+                sorgu = sorgu.Where(v => v.UzmanlikAlani.Contains(uzmanlik));
+            }
+
+            // Entity -> DTO donusumunu elle Select ile yapiyoruz (AutoMapper yok)
+            var liste = await sorgu
+                .OrderBy(v => v.Ad)
+                .Select(v => new VeterinerDto
+                {
+                    Id = v.Id,
+                    AdSoyad = v.Ad + " " + v.Soyad,
+                    UzmanlikAlani = v.UzmanlikAlani,
+                    Hizmetler = v.VeterinerHizmetler.Select(vh => vh.Hizmet!.Ad).ToList()
+                })
+                .ToListAsync();
+
+            return Ok(liste);   // 200
+        }
+
+        // GET /api/veterinerler/2
+        [HttpGet("{id}")]
+        public async Task<ActionResult<VeterinerDto>> Getir(int id)
+        {
+            var veteriner = await _db.Veterinerler
+                .Where(v => v.Id == id)
+                .Select(v => new VeterinerDto
+                {
+                    Id = v.Id,
+                    AdSoyad = v.Ad + " " + v.Soyad,
+                    UzmanlikAlani = v.UzmanlikAlani,
+                    Hizmetler = v.VeterinerHizmetler.Select(vh => vh.Hizmet!.Ad).ToList()
+                })
+                .FirstOrDefaultAsync();
+
+            if (veteriner == null)
+            {
+                return NotFound(new { mesaj = "Veteriner bulunamadı." });   // 404
+            }
+            return Ok(veteriner);
         }
 
         // GET /api/veterinerler/uygun?hizmetId=1&tarih=2026-12-01
