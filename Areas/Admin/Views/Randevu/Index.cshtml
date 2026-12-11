@@ -1,0 +1,64 @@
+@model List<Randevu>
+@{
+    ViewData["Title"] = "Randevular";
+    RandevuDurumu? secili = ViewBag.SeciliDurum;
+}
+
+<h2>Randevular</h2>
+
+@* Duruma gore filtre linkleri *@
+<div class="mb-3">
+    <a asp-action="Index" class="btn btn-sm @(secili == null ? "btn-dark" : "btn-outline-dark")">Tümü</a>
+    <a asp-action="Index" asp-route-durum="Bekliyor" class="btn btn-sm @(secili == RandevuDurumu.Bekliyor ? "btn-warning" : "btn-outline-warning")">Bekliyor</a>
+    <a asp-action="Index" asp-route-durum="Onaylandi" class="btn btn-sm @(secili == RandevuDurumu.Onaylandi ? "btn-success" : "btn-outline-success")">Onaylandı</a>
+    <a asp-action="Index" asp-route-durum="Reddedildi" class="btn btn-sm @(secili == RandevuDurumu.Reddedildi ? "btn-danger" : "btn-outline-danger")">Reddedildi</a>
+    <a asp-action="Index" asp-route-durum="Tamamlandi" class="btn btn-sm @(secili == RandevuDurumu.Tamamlandi ? "btn-secondary" : "btn-outline-secondary")">Tamamlandı</a>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-sm btn-light">Admin Paneli</a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">Randevu bulunamadı.</div>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Tarih / Saat</th>
+                <th>Hayvan (Sahibi)</th>
+                <th>Hizmet</th>
+                <th>Veteriner</th>
+                <th>Ücret</th>
+                <th>Durum</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model)
+            {
+                <tr>
+                    <td>@r.BaslangicZamani.ToString("dd.MM.yyyy HH:mm") - @r.BitisZamani.ToString("HH:mm")</td>
+                    <td>@r.EvcilHayvan?.Ad (@r.EvcilHayvan?.Sahip?.Ad @r.EvcilHayvan?.Sahip?.Soyad)</td>
+                    <td>@r.Hizmet?.Ad</td>
+                    <td>@r.Veteriner?.AdSoyad</td>
+                    <td>@r.Ucret.ToString("0.00") TL</td>
+                    <td><partial name="_DurumBadge" model="r.Durum" /></td>
+                    <td class="text-end">
+                        @if (r.Durum == RandevuDurumu.Bekliyor)
+                        {
+                            <form asp-action="Onayla" asp-route-id="@r.Id" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-success">Onayla</button>
+                            </form>
+                            <form asp-action="Reddet" asp-route-id="@r.Id" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-danger">Reddet</button>
+                            </form>
+                        }
+                        <a asp-action="Detay" asp-route-id="@r.Id" class="btn btn-sm btn-info">Detay</a>
+                        <a asp-action="Sil" asp-route-id="@r.Id" class="btn btn-sm btn-outline-danger">Sil</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

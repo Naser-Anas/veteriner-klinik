@@ -22,7 +22,7 @@ namespace VeterinerKlinik.Areas.Admin.Controllers
         // GET: /Admin/Klinik
         public async Task<IActionResult> Index()
         {
-            var klinik = await _db.Klinikler.FirstOrDefaultAsync();
+            var klinik = await _db.Klinikler.OrderBy(k => k.Id).FirstOrDefaultAsync();
             if (klinik == null)
             {
                 return NotFound();

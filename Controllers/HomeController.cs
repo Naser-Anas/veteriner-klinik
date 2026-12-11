@@ -21,7 +21,7 @@ public class HomeController : Controller
     {
         var model = new AnaSayfaViewModel
         {
-            Klinik = await _db.Klinikler.FirstOrDefaultAsync(),
+            Klinik = await _db.Klinikler.OrderBy(k => k.Id).FirstOrDefaultAsync(),
             Hizmetler = await _db.Hizmetler.OrderBy(h => h.Ad).ToListAsync(),
             Veterinerler = await _db.Veterinerler.OrderBy(v => v.Ad).ToListAsync()
         };

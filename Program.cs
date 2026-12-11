@@ -63,6 +63,7 @@ builder.Services.ConfigureApplicationCookie(options =>
 // (AppDbContext de scoped oldugu icin ayni omurde olmalari gerekir).
 builder.Services.AddScoped<AsiServisi>();
 builder.Services.AddScoped<RandevuServisi>();
+builder.Services.AddScoped<RaporServisi>();
 
 var app = builder.Build();
 

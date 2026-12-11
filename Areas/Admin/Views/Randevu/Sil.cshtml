@@ -1,0 +1,19 @@
+@model Randevu
+@{
+    ViewData["Title"] = "Randevu Sil";
+}
+
+<h2>Randevu Sil</h2>
+
+<div class="alert alert-warning">
+    <strong>@Model.EvcilHayvan?.Ad</strong> -
+    @Model.Hizmet?.Ad -
+    @Model.BaslangicZamani.ToString("dd.MM.yyyy HH:mm")
+    randevusunu silmek istediğinize emin misiniz?
+</div>
+
+<form asp-action="Sil" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Evet, Sil</button>
+    <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+</form>

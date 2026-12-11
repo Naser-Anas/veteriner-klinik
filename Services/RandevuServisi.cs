@@ -128,7 +128,7 @@ namespace VeterinerKlinik.Services
             TimeOnly bitisSaati = TimeOnly.FromDateTime(bitis);
 
             // 4) Randevu klinik calisma saatleri icinde mi?
-            var klinik = await _db.Klinikler.FirstOrDefaultAsync();
+            var klinik = await _db.Klinikler.OrderBy(k => k.Id).FirstOrDefaultAsync();
             if (klinik != null)
             {
                 bool ayniGunBitiyor = bitis.Date == baslangic.Date;
@@ -213,7 +213,7 @@ namespace VeterinerKlinik.Services
                 return sonuc;
             }
 
-            var klinik = await _db.Klinikler.FirstOrDefaultAsync();
+            var klinik = await _db.Klinikler.OrderBy(k => k.Id).FirstOrDefaultAsync();
 
             // Bu hizmeti verebilen veterinerler (ve o gunku musaitlikleri)
             var sorgu = _db.Veterinerler

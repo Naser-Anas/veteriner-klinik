@@ -1,0 +1,52 @@
+@using VeterinerKlinik.Dtos
+@model List<HizmetOzetDto>
+@{
+    ViewData["Title"] = "Raporlar";
+}
+
+<h2>Hizmet Türüne Göre Randevu ve Ciro Raporu</h2>
+<p class="text-muted">Reddedilen randevular rapora dahil edilmez.</p>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <label class="form-label" for="baslangic">Başlangıç</label>
+        <input type="date" name="baslangic" id="baslangic" value="@ViewBag.Baslangic" class="form-control" />
+    </div>
+    <div class="col-auto">
+        <label class="form-label" for="bitis">Bitiş</label>
+        <input type="date" name="bitis" id="bitis" value="@ViewBag.Bitis" class="form-control" />
+    </div>
+    <div class="col-auto align-self-end">
+        <button type="submit" class="btn btn-primary">Filtrele</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Temizle</a>
+    </div>
+</form>
+
+<table class="table table-bordered">
+    <thead class="table-light">
+        <tr>
+            <th>Hizmet</th>
+            <th class="text-end">Randevu Sayısı</th>
+            <th class="text-end">Ciro (TL)</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var satir in Model)
+        {
+            <tr>
+                <td>@satir.HizmetAdi</td>
+                <td class="text-end">@satir.RandevuSayisi</td>
+                <td class="text-end">@satir.Ciro.ToString("0.00")</td>
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr class="fw-bold">
+            <td>Toplam</td>
+            <td class="text-end">@Model.Sum(x => x.RandevuSayisi)</td>
+            <td class="text-end">@Model.Sum(x => x.Ciro).ToString("0.00")</td>
+        </tr>
+    </tfoot>
+</table>
+
+<a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Admin Paneli</a>
