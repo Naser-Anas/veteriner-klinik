@@ -197,17 +197,45 @@ erDiagram
 
 ## 6. Ekran Görüntüleri
 
-> Ekran görüntüleri `docs/img/` klasörüne eklenecektir.
+**Ana sayfa:** klinik bilgisi, hizmetler (süre ve ücret) ve veteriner hekimler
 
-| Sayfa | Görüntü |
-|---|---|
-| Ana sayfa | ![Ana sayfa](docs/img/anasayfa.png) |
-| Randevu Al (uygun saatler jQuery ile) | ![Randevu Al](docs/img/randevu-al.png) |
-| Evcil hayvan detayı ve aşı takvimi | ![Hayvan detay](docs/img/hayvan-detay.png) |
-| Veteriner paneli | ![Veteriner paneli](docs/img/veteriner-paneli.png) |
-| Admin paneli | ![Admin paneli](docs/img/admin-paneli.png) |
-| Rapor | ![Rapor](docs/img/rapor.png) |
-| MCP Inspector | ![MCP Inspector](docs/img/mcp-inspector.png) |
+![Ana sayfa](docs/img/anasayfa.jpg)
+
+**Randevu Al:** hizmet ve tarih seçilince uygun veterinerler ve boş saatler jQuery ile REST API'den (`/api/veterinerler/uygun`) sayfa yenilenmeden gelir
+
+![Randevu Al](docs/img/randevu-al.jpg)
+
+**Randevularım:** durumlar renkli rozetlerle gösterilir (Bekliyor sarı, Onaylandı yeşil, Reddedildi kırmızı, Tamamlandı gri)
+
+![Randevularım](docs/img/randevularim.jpg)
+
+**Evcil hayvan detayı:** yaklaşan aşılar ve aşı geçmişi
+
+![Hayvan detay](docs/img/hayvan-detay.jpg)
+
+**Veteriner paneli:** veteriner sadece kendi randevularını görür; onaylar, reddeder, muayene notu girer
+
+![Veteriner paneli](docs/img/veteriner-paneli.jpg)
+
+**Admin paneli**
+
+![Admin paneli](docs/img/admin-paneli.jpg)
+
+**Admin - Veterinerler:** uzmanlık alanı ve verebildiği hizmetler
+
+![Admin veterinerler](docs/img/admin-veterinerler.jpg)
+
+**Admin - Randevular:** duruma göre filtreleme, onay / red
+
+![Admin randevular](docs/img/admin-randevular.jpg)
+
+**Rapor:** hizmet türüne göre randevu sayısı ve ciro (LINQ GroupBy + Sum)
+
+![Rapor](docs/img/rapor.jpg)
+
+**MCP Inspector:** araçların bir MCP istemcisinden çağrılması
+
+![MCP Inspector](docs/img/mcp-inspector.jpg)
 
 ## 7. REST API Uçları
 
@@ -328,4 +356,4 @@ Claude Desktop yeniden başlatıldıktan sonra örneğin şu sorular sorulabilir
 
 ## 9. Teslim
 
-SABİS'e yüklenen `.txt` dosyasında öğrenci bilgileri ve bu deponun GitHub linki bulunur.
+SABİS'e yüklenen `.txt` dosyası üç satırdır: öğrenci numarası, adı soyadı ve bu deponun GitHub adresi.
