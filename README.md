@@ -5,7 +5,7 @@
 | **Öğrenci No** | G211210583 |
 | **Ad Soyad** | Anas Naser |
 | **E-posta** | anas.naser@ogr.sakarya.edu.tr |
-| **Ders Grubu** | [GRUP] |
+| **Ders Grubu** | 2. Öğretim A |
 | **GitHub** | https://github.com/Naser-Anas/veteriner-klinik |
 
 Sakarya Üniversitesi — Web Programlama Dersi Proje Ödevi (2026-2027 Güz)
