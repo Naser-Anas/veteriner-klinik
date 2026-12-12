@@ -7,10 +7,10 @@ namespace VeterinerKlinik.Data
     // Uygulama ilk acildiginda veritabanina baslangic verilerini ekler.
     public static class SeedData
     {
-        // TODO: Kendi ogrenci numaranla degistir (ornek: b221210001@sakarya.edu.tr).
-        // Not: Veritabani bir kez olustuktan sonra degistirirsen veteriner.db dosyasini silip
-        // uygulamayi yeniden calistirman gerekir.
-        public const string AdminEposta = "ogrencino@sakarya.edu.tr";
+        // Odevde istenen admin hesabi: ogrencinumarasi@sakarya.edu.tr / sau
+        // Not: Veritabani bir kez olustuktan sonra degistirilirse veteriner.db dosyasi silinip
+        // uygulama yeniden calistirilmalidir.
+        public const string AdminEposta = "g211210583@sakarya.edu.tr";
         public const string AdminSifre = "sau";
 
         public static async Task OlusturAsync(IServiceProvider servisler)

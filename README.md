@@ -2,8 +2,9 @@
 
 | | |
 |---|---|
-| **Öğrenci No** | [OGRENCI_NO] |
-| **Ad Soyad** | [AD_SOYAD] |
+| **Öğrenci No** | G211210583 |
+| **Ad Soyad** | Anas Naser |
+| **E-posta** | anas.naser@ogr.sakarya.edu.tr |
 | **Ders Grubu** | [GRUP] |
 | **GitHub** | https://github.com/Naser-Anas/veteriner-klinik |
 
@@ -84,7 +85,7 @@ veritabanında bağlantı dizesi `dotnet user-secrets` ile saklanmalıdır.
 
 | Rol | E-posta | Şifre | Yetkiler |
 |---|---|---|---|
-| Admin | `ogrencino@sakarya.edu.tr` | `sau` | Admin paneli, tüm randevular, rapor |
+| Admin | `g211210583@sakarya.edu.tr` | `sau` | Admin paneli, tüm randevular, rapor |
 | Veteriner | `ayse@vetklinik.com` | `vet123` | Veteriner paneli (Muayene, Aşı, Tıraş ve Bakım) |
 | Veteriner | `mehmet@vetklinik.com` | `vet123` | Veteriner paneli (Muayene, Kısırlaştırma, Diş Temizliği) |
 | Veteriner | `zeynep@vetklinik.com` | `vet123` | Veteriner paneli (Muayene, Aşı, Diş Temizliği) |
