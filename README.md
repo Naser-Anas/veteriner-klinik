@@ -233,7 +233,7 @@ erDiagram
 
 ![Rapor](docs/img/rapor.jpg)
 
-**MCP Inspector:** araçların bir MCP istemcisinden çağrılması
+**MCP Inspector:** MCP istemcisi olan MCP Inspector, `uye@test.com` hesabının bearer token'ı ile `http://localhost:5079/mcp` adresine bağlandı. Sol tarafta sunucunun 4 aracı listeleniyor. `asi_takvimi` aracı `hayvanAdi = Pamuk` ile çağrıldı ve Pamuk'un yaklaşan ve geçmiş aşıları döndü.
 
 ![MCP Inspector](docs/img/mcp-inspector.jpg)
 
