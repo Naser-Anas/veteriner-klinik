@@ -86,6 +86,34 @@ builder.Services.ConfigureApplicationCookie(options =>
     };
 });
 
+// ---------------- BEARER TOKEN (MCP ve API icin) ----------------
+// MVC sayfalari tarayicida cookie ile calisir (AddIdentity bunu varsayilan sema yapar).
+// Claude Desktop / MCP Inspector gibi programlar cookie tutmaz; her istekte
+// "Authorization: Bearer <token>" basligi gonderir. Identity'nin dahili bearer token
+// destegini ikinci bir sema olarak ekliyoruz. Varsayilan sema degismedigi icin
+// MVC sayfalari eskisi gibi cookie ile calismaya devam eder.
+builder.Services.AddAuthentication()
+    .AddBearerToken(IdentityConstants.BearerScheme);
+
+// MCP ucu icin politika: SADECE bearer token ile giris yapmis kullanici erisebilir.
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("McpPolitikasi", policy => policy
+        .AddAuthenticationSchemes(IdentityConstants.BearerScheme)
+        .RequireAuthenticatedUser());
+});
+
+// MCP araclari giris yapan kullaniciyi HttpContext uzerinden bulur.
+builder.Services.AddHttpContextAccessor();
+
+// ---------------- MCP SUNUCUSU ----------------
+// AddMcpServer: MCP sunucusunu ekler.
+// WithHttpTransport: HTTP uzerinden calisir (Stateless: her istek bagimsiz, token her istekte kontrol edilir).
+// WithToolsFromAssembly: projedeki [McpServerToolType] siniflarini bulup araclari otomatik kaydeder.
+builder.Services.AddMcpServer()
+    .WithHttpTransport(options => options.Stateless = true)
+    .WithToolsFromAssembly();
+
 // Is kurallarini iceren servislerimiz. Scoped: her HTTP istegi icin bir tane olusturulur
 // (AppDbContext de scoped oldugu icin ayni omurde olmalari gerekir).
 builder.Services.AddScoped<AsiServisi>();
@@ -128,6 +156,9 @@ app.MapStaticAssets();
 app.MapControllerRoute(
     name: "areas",
     pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}");
+
+// MCP ucu: /mcp adresinde yayinlanir ve McpPolitikasi ile korunur (token yoksa 401).
+app.MapMcp("/mcp").RequireAuthorization("McpPolitikasi");
 
 app.MapControllerRoute(
     name: "default",

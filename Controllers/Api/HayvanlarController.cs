@@ -10,7 +10,7 @@ namespace VeterinerKlinik.Controllers.Api
     // REST API: /api/hayvanlar
     [ApiController]
     [Route("api/[controller]")]
-    [Authorize]   // giris yapmamis istek 401 alir
+    [Authorize(AuthenticationSchemes = ApiKimlik.Semalar)]   // cookie veya bearer token; giris yoksa 401
     public class HayvanlarController : ControllerBase
     {
         private readonly AppDbContext _db;

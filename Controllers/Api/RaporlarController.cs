@@ -8,7 +8,7 @@ namespace VeterinerKlinik.Controllers.Api
     // REST API: /api/raporlar  (sadece Admin)
     [ApiController]
     [Route("api/[controller]")]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin", AuthenticationSchemes = ApiKimlik.Semalar)]
     public class RaporlarController : ControllerBase
     {
         private readonly RaporServisi _raporServisi;

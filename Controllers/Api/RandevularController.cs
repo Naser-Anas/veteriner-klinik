@@ -11,7 +11,7 @@ namespace VeterinerKlinik.Controllers.Api
     // REST API: /api/randevular  (sadece Uye kendi hayvanlari icin)
     [ApiController]
     [Route("api/[controller]")]
-    [Authorize(Roles = "Uye")]
+    [Authorize(Roles = "Uye", AuthenticationSchemes = ApiKimlik.Semalar)]
     public class RandevularController : ControllerBase
     {
         private readonly AppDbContext _db;
