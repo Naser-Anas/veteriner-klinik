@@ -96,6 +96,24 @@ namespace VeterinerKlinik.Data
                 db.Musaitlikler.Add(new Musaitlik { Veteriner = zeynep, Gun = gun, BaslangicSaati = new TimeOnly(10, 0), BitisSaati = new TimeOnly(16, 0) });
             }
 
+            // 8) Sunum ve MCP denemesi icin ornek bir uye, hayvani ve asi kayitlari
+            //    (Odevdeki ornek soru: "Pamuk'un bir sonraki asisi ne zaman?")
+            var uyeHesap = await KullaniciOlusturAsync(kullaniciYoneticisi, "uye@test.com", "uye123", "Deneme", "Üye", "Uye");
+            var pamuk = new EvcilHayvan
+            {
+                Ad = "Pamuk",
+                Tur = "Kedi",
+                Irk = "Tekir",
+                DogumTarihi = new DateOnly(2022, 5, 1),
+                Kilo = 4.5,
+                SahipId = uyeHesap.Id
+            };
+            db.EvcilHayvanlar.Add(pamuk);
+            db.AsiKayitlari.AddRange(
+                new AsiKaydi { EvcilHayvan = pamuk, AsiAdi = "Karma Aşı", YapildigiTarih = new DateOnly(2026, 6, 1), SonrakiDozTarihi = new DateOnly(2027, 6, 1) },
+                new AsiKaydi { EvcilHayvan = pamuk, AsiAdi = "Kuduz", YapildigiTarih = new DateOnly(2026, 1, 15), SonrakiDozTarihi = new DateOnly(2027, 1, 15) }
+            );
+
             await db.SaveChangesAsync();
         }
 
