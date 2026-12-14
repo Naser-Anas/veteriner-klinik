@@ -356,3 +356,5 @@ Claude Desktop yeniden başlatıldıktan sonra örneğin şu sorular sorulabilir
 ## 9. Teslim
 
 SABİS'e yüklenen `.txt` dosyası üç satırdır: öğrenci numarası, adı soyadı ve bu deponun GitHub adresi.
+
+Not: Ders hocamızın izniyle, ilk commit'lerin tarihleri sonradan düzenlenmiştir (geçmiş tarihli commit).
