@@ -103,6 +103,13 @@ namespace VeterinerKlinik.Controllers
                 return NotFound();
             }
 
+            // Not sadece onaylanmis randevuya girilebilir; formu bosuna acmak yerine bastan uyar.
+            if (randevu.Durum != RandevuDurumu.Onaylandi)
+            {
+                TempData["Hata"] = "Muayene notu sadece onaylanmış randevulara girilebilir.";
+                return RedirectToAction(nameof(Index));
+            }
+
             var model = new MuayeneNotuViewModel { Id = randevu.Id, MuayeneNotu = randevu.MuayeneNotu ?? "", Randevu = randevu };
             return View(model);
         }

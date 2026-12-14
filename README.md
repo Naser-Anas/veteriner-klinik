@@ -323,12 +323,11 @@ Cevaptaki `accessToken` değeri kopyalanır (1 saat geçerlidir).
 
 1. Uygulamayı çalıştırın: `dotnet run`
 2. Başka bir terminalde: `npx @modelcontextprotocol/inspector`
-3. Açılan sayfada:
-   - **Transport Type:** Streamable HTTP
-   - **URL:** `http://localhost:5079/mcp`
-   - **Authentication / Headers:** `Authorization` = `Bearer <accessToken>`
-4. **Connect** → **Tools** → **List Tools**: 4 araç görünür.
-5. Örnek: `asi_takvimi` aracını `hayvanAdi = Pamuk` ile çalıştırın.
+3. Açılan sayfada (Inspector 2.x):
+   - **Add Servers** ile yeni sunucu ekleyin: Transport **streamable-http**, URL `http://localhost:5079/mcp`
+   - Sunucu kartındaki **Settings → Custom Headers → + Add Header**: `Authorization` = `Bearer <accessToken>`
+4. Kartın sağ üstündeki anahtarla bağlanın (**Connected**), üstteki **Tools** sekmesinde 4 araç görünür.
+5. Örnek: `asi_takvimi` aracını seçip `hayvanAdi = Pamuk` yazın ve **Execute Tool**'a basın.
 
 ### 8.3 Claude Desktop ile kullanım
 
